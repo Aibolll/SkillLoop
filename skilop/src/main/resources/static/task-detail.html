@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>SkillLoop - Detail Task</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+<aside class="w-64 bg-white border-r border-slate-200 flex flex-col p-6 h-full">
+    <div class="text-2xl font-black text-blue-600 mb-10">SkillLoop</div>
+    <nav class="space-y-4 flex-1">
+        <a href="dashboard.html" class="flex items-center gap-3 text-slate-400 hover:text-blue-600 font-medium transition"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="missions.html" class="flex items-center gap-3 text-blue-600 font-bold transition"><i class="fa-solid fa-search"></i> Explore</a>
+    </nav>
+</aside>
+
+<main class="flex-1 p-12 overflow-y-auto bg-[#F9FBFF]">
+    <div class="max-w-4xl mx-auto flex gap-10">
+        <div class="flex-1 bg-white rounded-[40px] p-10 shadow-sm border border-slate-100">
+            <div class="w-full h-64 bg-indigo-100 rounded-3xl mb-8 flex items-center justify-center text-indigo-300 text-6xl">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+            <h1 id="t-title" class="text-3xl font-bold text-slate-800 mb-2">Загрузка...</h1>
+
+            <div class="flex gap-6 text-sm font-bold text-blue-600 mb-8">
+                <span>Reward: <span id="t-reward">0</span> 🪙</span>
+                <span class="text-slate-400">Status: <span class="text-emerald-500 uppercase">Open</span></span>
+            </div>
+
+            <h3 class="font-bold text-slate-800 mb-4 uppercase text-[10px] tracking-widest">Description</h3>
+            <p id="t-desc" class="text-slate-500 leading-relaxed mb-10">Пожалуйста, подождите, мы получаем данные миссии...</p>
+
+            <button id="accept-btn" class="bg-blue-600 text-white px-12 py-4 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+                Accept Mission
+            </button>
+        </div>
+
+        <div class="w-64">
+            <div class="bg-white rounded-3xl p-6 border border-slate-100 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-6 tracking-widest">Created By:</p>
+                <div class="w-20 h-20 bg-blue-50 rounded-full mx-auto mb-4 flex items-center justify-center text-blue-600 font-bold text-xl uppercase" id="creator-avatar">U</div>
+                <h4 id="t-creator" class="font-bold text-slate-800">Loading...</h4>
+                <p class="text-xs text-slate-400 mt-1">SkillLoop Member</p>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

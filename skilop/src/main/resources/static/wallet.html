@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>SkillLoop - Wallet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="bg-[#F8FAFC] flex h-screen overflow-hidden text-slate-800">
+<aside class="w-72 bg-white border-r border-slate-100 flex flex-col p-8">
+    <div class="flex items-center gap-3 mb-12">
+        <div class="w-10 h-10 bg-[#4F46E5] rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-100"><i class="fa-solid fa-infinity text-xl"></i></div>
+        <span class="text-2xl font-extrabold tracking-tight">SkillLoop</span>
+    </div>
+    <nav class="space-y-2 flex-1">
+        <a href="dashboard.html" class="flex items-center gap-4 px-5 py-4 text-slate-400 hover:bg-slate-50 hover:text-slate-600 rounded-2xl font-semibold transition-all"><i class="fa-solid fa-grid-2 w-5"></i> Dashboard</a>
+        <a href="missions.html" class="flex items-center gap-4 px-5 py-4 text-slate-400 hover:bg-slate-50 hover:text-slate-600 rounded-2xl font-semibold transition-all"><i class="fa-solid fa-compass w-5"></i> Explore</a>
+        <a href="wallet.html" class="flex items-center gap-4 px-5 py-4 bg-indigo-50 text-indigo-600 rounded-2xl font-bold transition-all"><i class="fa-solid fa-wallet w-5"></i> Wallet</a>
+        <a href="profile.html" class="flex items-center gap-4 px-5 py-4 text-slate-400 hover:bg-slate-50 hover:text-slate-600 rounded-2xl font-semibold transition-all"><i class="fa-solid fa-user w-5"></i> Profile</a>
+    </nav>
+    <button onclick="logout()" class="text-rose-500 font-bold px-5 py-4 hover:bg-rose-50 rounded-2xl transition-all"><i class="fa-solid fa-power-off mr-3"></i> Logout</button>
+</aside>
+
+<main class="flex-1 p-12 overflow-y-auto">
+    <header class="mb-12">
+        <h1 class="text-3xl font-extrabold text-slate-900">SkillCoins Wallet</h1>
+        <p class="text-slate-400 font-medium">Track your earnings and manage your coins</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-1 space-y-8">
+            <div class="bg-gradient-to-br from-slate-900 to-indigo-900 rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden h-64 flex flex-col justify-between">
+                <div class="relative z-10 flex justify-between items-start">
+                    <p class="text-indigo-300/60 text-xs font-black uppercase tracking-[3px]">Total Balance</p>
+                    <i class="fa-solid fa-circle-nodes text-2xl opacity-40"></i>
+                </div>
+                <div class="relative z-10">
+                    <h2 class="text-5xl font-black mb-2 tracking-tight"><span id="wallet-balance">0</span> <span class="text-indigo-400 text-2xl font-bold">🪙</span></h2>
+                    <p class="text-indigo-300 font-medium">≈ <span id="wallet-fiat">0</span> ₸</p>
+                </div>
+                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-[80px]"></div>
+            </div>
+
+            <div class="flex gap-4">
+                <button class="flex-1 bg-indigo-600 text-white py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-100 hover:bg-indigo-700 transition-all">Earn Coins</button>
+                <button class="flex-1 bg-white border border-slate-100 text-indigo-600 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-sm hover:bg-slate-50 transition-all">Spend</button>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm">
+            <h3 class="text-lg font-extrabold mb-8">Recent Transactions</h3>
+            <div id="transactions-list" class="space-y-6">
+                <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-lg">+</div>
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">Initial Reward</p>
+                            <p class="text-xs text-slate-400">03 April 2026</p>
+                        </div>
+                    </div>
+                    <span class="text-emerald-500 font-black">+200</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
